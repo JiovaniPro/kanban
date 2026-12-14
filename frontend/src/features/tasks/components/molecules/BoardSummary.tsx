@@ -8,7 +8,7 @@ const SEGMENTS: Record<TaskStatus, string> = {
   DONE: "bg-lime",
 };
 
-// avancement global, les filtres n'y changent rien
+// avancement : une barre par statut et le nombre de tâches terminées
 export function BoardSummary({
   totals,
 }: {

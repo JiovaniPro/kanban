@@ -1,2 +1,2 @@
-// type maison : un texte glissé depuis une autre appli est ignoré
+// type de donnée utilisé pour glisser une carte
 export const TASK_DRAG_TYPE = "application/x-task-id";

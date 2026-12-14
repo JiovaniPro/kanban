@@ -25,7 +25,7 @@ const task: Task = {
 };
 const initialState = useTasksStore.getState();
 
-// jsdom n'a pas de DataTransfer
+// faux DataTransfer pour simuler un glisser-déposer
 function fakeDataTransfer() {
   const data = new Map<string, string>();
   return {
@@ -117,7 +117,6 @@ describe("TaskBoard", () => {
     const dataTransfer = fakeDataTransfer();
     fireEvent.dragStart(card, { dataTransfer });
 
-    // déposer dans sa propre colonne ne fait rien
     fireEvent.drop(column("À faire"), { dataTransfer });
     expect(api.updateTaskStatus).not.toHaveBeenCalled();
 

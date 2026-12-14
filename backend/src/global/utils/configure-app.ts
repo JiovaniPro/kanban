@@ -1,7 +1,7 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { setupSwagger } from './setup-swagger';
 
-// les tests e2e l'utilisent aussi, comme ça ils testent la vraie config
+// branche la validation des entrées, le CORS et la doc Swagger
 export function configureApp(app: INestApplication) {
   app.useGlobalPipes(
     new ValidationPipe({

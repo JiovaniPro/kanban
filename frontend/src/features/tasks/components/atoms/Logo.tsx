@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-// tiré du PNG fourni : marges coupées, 96 px de haut pour rester net
+// logo de l'app, dans l'en-tête
 export function Logo() {
   return (
     <Image

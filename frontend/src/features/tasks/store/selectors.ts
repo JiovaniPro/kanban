@@ -1,6 +1,7 @@
 import { TASK_STATUSES } from "../types/task";
 import type { Task, TaskFilters, TaskStatus } from "../types/task";
 
+// garde les tâches qui correspondent aux filtres
 export function filterTasks(
   tasks: Task[],
   { status, assigneeId, search }: TaskFilters,
@@ -14,6 +15,7 @@ export function filterTasks(
   );
 }
 
+// range les tâches par statut
 export function groupByStatus(tasks: Task[]) {
   return Object.fromEntries(
     TASK_STATUSES.map((status) => [

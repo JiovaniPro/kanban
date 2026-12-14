@@ -22,6 +22,7 @@ import { KanbanTemplate } from "../templates/KanbanTemplate";
 import { TaskColumn } from "./TaskColumn";
 import { TaskFormDialog } from "./TaskFormDialog";
 
+// le tableau complet : colonnes, filtres, formulaire et confirmations
 export function TaskBoard() {
   const { users, error: usersError, reload: reloadUsers } = useUsers();
   const { columns, counts, totals, total, filters } = useTaskBoard();
@@ -40,7 +41,6 @@ export function TaskBoard() {
     dismissError,
   } = useTasksStore();
 
-  // null = fermé, sans task = création (avec le statut de la colonne cliquée)
   const [form, setForm] = useState<{ task?: Task; status?: TaskStatus } | null>(
     null,
   );
@@ -63,9 +63,9 @@ export function TaskBoard() {
     n: () => isReady && setForm({}),
   });
 
+  // déplace la tâche en gardant le focus sur sa liste « Statut »
   const move = async (id: number, status: TaskStatus) => {
     const selectId = `statut-${id}`;
-    // la carte change de colonne : sans ça, le focus clavier se perd
     const hadFocus = document.activeElement?.id === selectId;
     await moveTask(id, status);
     if (hadFocus)
@@ -81,14 +81,12 @@ export function TaskBoard() {
           onClick={() => setForm({})}
         >
           <PlusIcon className="size-4 text-lime" strokeWidth={2} />
-          {/* sous 360 px on ne garde que le +, le texte reste lu à voix haute */}
           <span className="max-[360px]:sr-only">Nouvelle tâche</span>
           <Kbd tone="dark">N</Kbd>
         </Button>
       }
       summary={isReady && total > 0 && <BoardSummary totals={totals} />}
       filters={
-        // rien à filtrer sur un tableau vide ou en erreur
         (isLoading || (isReady && total > 0)) && (
           <FilterBar
             filters={filters}

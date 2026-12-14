@@ -8,7 +8,7 @@ import type {
 } from '../types/task';
 import type { TasksRepository } from './tasks.repository';
 
-// P2025 = la ligne n'existe pas (ou plus)
+// renvoie null si la tâche n'existe pas, relance les autres erreurs
 function ignoreMissing(error: unknown): null {
   if (
     error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -19,17 +19,17 @@ function ignoreMissing(error: unknown): null {
   throw error;
 }
 
+// lecture et écriture des tâches en base, avec Prisma
 @Injectable()
 export class PrismaTasksRepository implements TasksRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  // liste les tâches selon le statut, l'assigné et un mot du titre
   async findAll({ status, assigneeId, search }: TaskFilters) {
-    // Prisma ignore les filtres undefined
     const tasks = await this.prisma.task.findMany({
       where: { status, assigneeId, title: { contains: search } },
       orderBy: { id: 'asc' },
     });
-    // contains prend % et _ pour des jokers, donc on revérifie à la main
     const needle = search?.toLowerCase();
     return needle
       ? tasks.filter((task) => task.title.toLowerCase().includes(needle))

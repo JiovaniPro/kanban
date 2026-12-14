@@ -14,6 +14,7 @@ type Props = {
   onReset: () => void;
 };
 
+// barre de filtres : recherche, statut et personne
 export function FilterBar({
   filters,
   users,

@@ -1,4 +1,3 @@
-// faux positif de cette règle sur les mocks jest
 /* eslint-disable @typescript-eslint/unbound-method */
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { UsersService } from '../../users/services/users.service';

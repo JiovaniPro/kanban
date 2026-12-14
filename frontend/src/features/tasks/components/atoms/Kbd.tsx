@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// caché au doigt et pour les lecteurs d'écran, ça ne leur sert à rien
+// touche de raccourci clavier, affichée à côté d'une action
 export function Kbd({
   children,
   tone = "light",

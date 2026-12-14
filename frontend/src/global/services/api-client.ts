@@ -1,5 +1,6 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
+// appelle l'API et transforme une erreur en message lisible
 export async function apiFetch<T>(
   path: string,
   method = "GET",
@@ -17,7 +18,6 @@ export async function apiFetch<T>(
   }
 
   if (!response.ok) {
-    // Nest renvoie message en texte, ou en tableau pour les erreurs de validation
     const error = (await response.json().catch(() => null)) as {
       message?: string | string[];
     } | null;

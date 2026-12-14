@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
 
-// base jetable recréée à chaque lancement, on ne touche pas à dev.db
+// recrée une base de test vide avant les tests e2e
 export default function globalSetup() {
   process.env.DATABASE_URL = 'file:./test.db';
   rmSync('test.db', { force: true });

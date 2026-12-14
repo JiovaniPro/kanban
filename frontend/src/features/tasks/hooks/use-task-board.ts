@@ -9,7 +9,7 @@ const lengths = (groups: Record<TaskStatus, Task[]>) =>
     TASK_STATUSES.map((status) => [status, groups[status].length]),
   ) as Record<TaskStatus, number>;
 
-// charge les tâches et prépare tout ce que le tableau affiche
+// charge les tâches et prépare les colonnes, les compteurs et les totaux
 export function useTaskBoard() {
   const tasks = useTasksStore((state) => state.tasks);
   const filters = useTasksStore((state) => state.filters);
@@ -19,7 +19,6 @@ export function useTaskBoard() {
     void fetchTasks();
   }, [fetchTasks]);
 
-  // le statut choisit les colonnes affichées, il ne filtre pas les cartes
   const columns = useMemo(
     () => groupByStatus(filterTasks(tasks, { ...filters, status: null })),
     [tasks, filters],

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { AlertIcon } from "../atoms/icons";
 
+// bandeau d'erreur, avec un bouton d'action en option
 export function Notice({
   children,
   action,

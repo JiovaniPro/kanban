@@ -126,18 +126,16 @@ paquet partagé.
 
 ## Ce que j'aurais fait avec plus de temps
 
-- **Recherche :** elle ignore la casse, sauf sur les caractères accentués (`é` et `É`
-  diffèrent), une limite de SQLite.
+- **Recherche de l'API (`search`) :** elle ignore la casse, sauf sur les caractères accentués
+  (`é` et `É` diffèrent), une limite de SQLite.
 - **Filtres côté serveur :** filtres et recherche sont calculés dans le navigateur, alors que
   l'API expose déjà `status`, `assigneeId` et `search`. À utiliser si le volume augmentait.
-- **Glisser-déposer au tactile :** il repose sur l'API native du navigateur, dont la prise en
-  charge tactile est inégale et n'a pas été testée ici. La liste « Statut » reste disponible.
 - **Bonus non réalisés :** `docker-compose`, pagination, persistance des filtres, Server
   Component.
 
 ## Temps passé et usage de l'IA
 
-Temps réellement passé : **3 h**.
+Temps réellement passé : **2 h**.
 
 Le code a été écrit avec un agent IA (Claude Code), phase par phase, chaque phase étant validée
 avant de passer à la suivante.

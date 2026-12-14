@@ -25,6 +25,7 @@ type Props = TaskCardActions & {
   isPending: boolean;
 };
 
+// carte d'une tâche : titre, priorité, statut, assigné et actions
 export function TaskCard({
   task,
   users,
@@ -38,7 +39,6 @@ export function TaskCard({
   const [isDragging, setIsDragging] = useState(false);
 
   return (
-    // le drag & drop double la liste « Statut », qui reste le seul moyen au clavier
     <article
       aria-labelledby={titleId}
       aria-busy={isPending}

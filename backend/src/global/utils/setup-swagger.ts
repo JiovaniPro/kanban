@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
-// la doc sur /docs, le JSON brut sur /docs-json
+// publie la doc de l'API sur /docs
 export function setupSwagger(app: INestApplication) {
   const config = new DocumentBuilder()
     .setTitle('Mini Kanban')

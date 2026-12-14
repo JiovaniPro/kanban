@@ -3,7 +3,7 @@ import { CheckIcon } from "../atoms/icons";
 
 type Props = { message: string | null; onDone: () => void };
 
-// la zone reste montée pour que les lecteurs d'écran annoncent le message
+// message de confirmation qui disparaît après 3 secondes
 export function Toast({ message, onDone }: Props) {
   useEffect(() => {
     if (!message) return;

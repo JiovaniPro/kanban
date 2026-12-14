@@ -9,7 +9,6 @@ const VARIANTS = {
   danger: "bg-danger text-white shadow-button hover:brightness-95",
 };
 
-// un peu plus grands au doigt
 const SIZES = {
   md: "h-8 px-3 text-[13px] pointer-coarse:h-10",
   icon: "size-7 pointer-coarse:size-9",
@@ -20,6 +19,7 @@ type Props = ComponentProps<"button"> & {
   size?: keyof typeof SIZES;
 };
 
+// bouton de l'app, en plusieurs styles et deux tailles
 export function Button({
   variant = "secondary",
   size = "md",

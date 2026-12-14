@@ -7,12 +7,11 @@ import { StatusIcon } from "../atoms/StatusIcon";
 
 type Props = {
   value: TaskStatus | null;
-  // null pendant le chargement, pour éviter d'afficher des 0
   counts: Record<TaskStatus, number> | null;
   onChange: (status: TaskStatus | null) => void;
 };
 
-// de vrais radios : les flèches du clavier et les lecteurs d'écran marchent tout seuls
+// onglets pour filtrer par statut, avec le nombre de tâches de chacun
 export function StatusTabs({ value, counts, onChange }: Props) {
   const name = useId();
 
@@ -35,7 +34,6 @@ export function StatusTabs({ value, counts, onChange }: Props) {
               <ColumnsIcon className="size-3.5" />
             )}
             {status ? STATUS_LABELS[status] : "Tous"}
-            {/* déjà en tête de colonne, donc masqué sur mobile */}
             <span
               aria-hidden
               className="hidden text-xs font-normal text-muted tabular-nums sm:inline"

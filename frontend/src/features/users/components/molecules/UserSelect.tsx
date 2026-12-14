@@ -13,6 +13,7 @@ type Props = Omit<
   onChange: (userId: number | null) => void;
 };
 
+// liste pour choisir la personne assignée
 export function UserSelect({
   users,
   value,

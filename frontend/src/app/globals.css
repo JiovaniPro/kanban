@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* palette tirée du logo (noir + vert #CEFA4E), contrastes vérifiés en AA */
+/* couleurs de l'app, tirées du logo */
 :root {
   color-scheme: light;
 
@@ -82,14 +82,14 @@
     color: var(--ink);
   }
 
-  /* on remplace la croix native du champ de recherche par la nôtre */
+  /* cache la croix native du champ de recherche */
   input[type="search"]::-webkit-search-cancel-button {
     appearance: none;
   }
 }
 
 @layer components {
-  /* actions des cartes : au survol ou au clavier, toujours là sur écran tactile */
+  /* boutons des cartes : visibles au survol, toujours visibles au doigt */
   @media (hover: hover) and (pointer: fine) {
     .reveal {
       opacity: 0;
@@ -129,7 +129,7 @@
   }
 }
 
-/* seules les cartes glissent quand elles changent de colonne, pas toute la page */
+/* seules les cartes s'animent quand elles changent de colonne */
 :root {
   view-transition-name: none;
 }

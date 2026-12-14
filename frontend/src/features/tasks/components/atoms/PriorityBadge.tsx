@@ -27,6 +27,7 @@ export function PriorityIcon({ priority }: { priority: TaskPriority }) {
   );
 }
 
+// priorité de la tâche, en rouge quand elle est haute
 export function PriorityBadge({ priority }: { priority: TaskPriority }) {
   return (
     <span

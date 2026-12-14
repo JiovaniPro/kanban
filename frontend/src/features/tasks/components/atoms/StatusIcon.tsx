@@ -1,6 +1,6 @@
 import type { TaskStatus } from "../../types/task";
 
-// une forme par statut, pour ne pas compter que sur la couleur
+// icône du statut : cercle vide, à moitié plein ou coché
 export function StatusIcon({ status }: { status: TaskStatus }) {
   if (status === "DONE") {
     return (

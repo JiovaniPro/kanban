@@ -1,4 +1,4 @@
-// même forme que le vrai tableau, pour que rien ne saute au chargement
+// squelette du tableau, affiché pendant le chargement
 export function BoardSkeleton() {
   return (
     <div role="status">

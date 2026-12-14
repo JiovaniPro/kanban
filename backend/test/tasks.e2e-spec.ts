@@ -85,7 +85,6 @@ describe('Tâches (e2e)', () => {
   });
 
   it('répond 404 si la tâche disparaît pendant sa modification', async () => {
-    // on simule une suppression pile entre la lecture et l'écriture
     const repository = app.get<TasksRepository>(TASKS_REPOSITORY);
     const ghost: Task = {
       id: 999,

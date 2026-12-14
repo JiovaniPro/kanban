@@ -19,9 +19,7 @@ import { StatusIcon } from "../atoms/StatusIcon";
 import { Modal } from "../molecules/Modal";
 
 type Props = {
-  // absente en création
   task?: Task;
-  // statut proposé selon la colonne d'où l'on crée
   initialStatus?: TaskStatus;
   users: User[];
   onSubmit: (input: TaskInput) => Promise<void>;
@@ -31,6 +29,7 @@ type Props = {
 const FIELD =
   "-mx-2 block w-[calc(100%+1rem)] rounded-lg px-2 py-1.5 transition-colors duration-150 placeholder:text-muted hover:bg-surface focus-visible:bg-surface focus-visible:outline-none aria-invalid:bg-danger-soft";
 
+// formulaire de création ou de modification d'une tâche
 export function TaskFormDialog({
   task,
   initialStatus,
@@ -51,6 +50,7 @@ export function TaskFormDialog({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const modifier = /Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘" : "Ctrl";
 
+  // vérifie le titre, enregistre la tâche puis ferme la fenêtre
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!title.trim()) return setError("Le titre est obligatoire.");
@@ -89,7 +89,6 @@ export function TaskFormDialog({
       <form
         onSubmit={submit}
         onKeyDown={(event) => {
-          // Ctrl+Entrée valide depuis n'importe quel champ, même la description
           if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
             event.preventDefault();
             event.currentTarget.requestSubmit();

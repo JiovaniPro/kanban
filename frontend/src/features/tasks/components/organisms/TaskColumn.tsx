@@ -19,6 +19,7 @@ type Props = TaskCardActions & {
   onCreate: (status: TaskStatus) => void;
 };
 
+// une colonne : son titre, ses cartes et la zone où déposer une carte
 export function TaskColumn({
   status,
   tasks,
@@ -33,11 +34,11 @@ export function TaskColumn({
 
   const dragOver = (event: DragEvent) => {
     if (!event.dataTransfer.types.includes(TASK_DRAG_TYPE)) return;
-    // sans preventDefault, le navigateur refuse le dépôt
     event.preventDefault();
     setIsOver(true);
   };
 
+  // déplace dans cette colonne la carte qu'on vient d'y déposer
   const drop = (event: DragEvent) => {
     event.preventDefault();
     setIsOver(false);
@@ -52,7 +53,6 @@ export function TaskColumn({
       aria-labelledby={titleId}
       onDragOver={dragOver}
       onDragLeave={(event) => {
-        // survoler une carte de la colonne déclenche aussi dragleave
         if (!event.currentTarget.contains(event.relatedTarget as Node))
           setIsOver(false);
       }}
@@ -99,7 +99,6 @@ export function TaskColumn({
       )}
 
       {isOver ? (
-        // la place où la carte va atterrir
         <div
           aria-hidden
           className="h-16 rounded-xl border-2 border-dashed border-lime-ink/40 bg-lime/30"

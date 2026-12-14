@@ -22,6 +22,7 @@ import { UpdateTaskStatusDto } from '../dto/update-task-status.dto';
 import { UpdateTaskDto } from '../dto/update-task.dto';
 import { TasksService } from '../services/tasks.service';
 
+// routes /tasks : liste, détail, création, modification, statut, suppression
 @ApiTags('Tâches')
 @ApiBadRequestResponse({ description: 'Entrée invalide' })
 @Controller('tasks')

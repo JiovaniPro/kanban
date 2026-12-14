@@ -111,6 +111,7 @@ function Illustration() {
   );
 }
 
+// écran affiché tant qu'il n'y a aucune tâche
 export function EmptyState({ onCreate }: { onCreate: () => void }) {
   return (
     <div className="flex flex-col items-center rounded-2xl border border-line bg-canvas px-6 py-16 text-center shadow-card motion-safe:animate-rise">

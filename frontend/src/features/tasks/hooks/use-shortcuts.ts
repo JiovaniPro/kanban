@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// raccourcis globaux, ignorés pendant la saisie et dans les modales
+// raccourcis clavier de la page, ignorés pendant la saisie
 export function useShortcuts(shortcuts: Record<string, () => void>) {
   const latest = useRef(shortcuts);
   useEffect(() => {
@@ -19,7 +19,6 @@ export function useShortcuts(shortcuts: Record<string, () => void>) {
       }
       const run = latest.current[event.key.toLowerCase()];
       if (!run) return;
-      // sinon la touche finit tapée dans le champ qui vient de prendre le focus
       event.preventDefault();
       run();
     };

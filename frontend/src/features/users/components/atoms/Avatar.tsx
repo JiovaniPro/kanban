@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 
-// teintes choisies loin du vert « terminé » et de l'ambre « en cours »
 const HUES = [10, 300, 340, 200, 250, 160];
 const SIZES = { sm: "size-5 text-[9px]", md: "size-7 text-[11px]" };
 const SHAPE = "flex shrink-0 items-center justify-center rounded-full";
 
 type Props = { name?: string; size?: keyof typeof SIZES };
 
+// pastille avec les initiales de la personne, ou une silhouette si personne
 export function Avatar({ name, size = "sm" }: Props) {
   if (!name) {
     return (
@@ -28,7 +28,6 @@ export function Avatar({ name, size = "sm" }: Props) {
     .join("")
     .slice(0, 2)
     .toUpperCase();
-  // même personne, même couleur, à chaque fois
   const hue =
     HUES[
       [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % HUES.length

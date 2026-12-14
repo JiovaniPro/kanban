@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 type Props = ComponentProps<"select"> & { leading?: ReactNode };
 
-// la liste reste native (clavier, mobile), seule la pastille est dessinée
+// liste déroulante en forme de pastille, avec une icône à gauche
 export function SelectField({ leading, className = "", ...props }: Props) {
   return (
     <span

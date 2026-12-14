@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 type Props = { className?: string; strokeWidth?: number };
 
+// base commune des icônes de l'interface
 function Icon({
   className = "size-4",
   strokeWidth = 1.5,
@@ -73,7 +74,6 @@ export const RefreshIcon = (props: Props) => (
   </Icon>
 );
 
-// les trois colonnes du logo, en version trait
 export const ColumnsIcon = (props: Props) => (
   <Icon {...props}>
     <rect x="1.75" y="4" width="3.5" height="9" rx="1" />

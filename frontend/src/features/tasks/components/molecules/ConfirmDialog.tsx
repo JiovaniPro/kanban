@@ -11,6 +11,7 @@ type Props = {
   onClose: () => void;
 };
 
+// demande une confirmation, et affiche l'erreur si l'action échoue
 export function ConfirmDialog({
   title,
   message,

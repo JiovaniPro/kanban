@@ -9,6 +9,7 @@ type Props = {
   children: ReactNode;
 };
 
+// mise en page : en-tête avec le logo, titre de la page, puis le tableau
 export function KanbanTemplate({
   action,
   summary,

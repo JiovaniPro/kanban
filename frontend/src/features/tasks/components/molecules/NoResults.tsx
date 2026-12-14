@@ -1,6 +1,7 @@
 import { Button } from "../atoms/Button";
 import { SearchIcon, XIcon } from "../atoms/icons";
 
+// message quand aucune tâche ne correspond aux filtres
 export function NoResults({ onReset }: { onReset: () => void }) {
   return (
     <div className="flex flex-col items-center rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center motion-safe:animate-rise">

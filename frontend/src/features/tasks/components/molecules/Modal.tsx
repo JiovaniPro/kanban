@@ -9,16 +9,14 @@ type Props = {
   children: ReactNode;
 };
 
-// <dialog> natif : focus piégé et touche Échap gérés par le navigateur
+// fenêtre modale, qui se ferme avec Échap ou la croix
 export function Modal({ title, icon, onClose, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  // à lire avant que la modale prenne le focus
   const [opener] = useState(() => document.activeElement as HTMLElement);
 
   useEffect(() => {
     if (!ref.current?.open) ref.current?.showModal();
-    // fermer un <dialog> en le démontant ne rend pas le focus tout seul
     return () => opener.focus();
   }, [opener]);
 
@@ -36,7 +34,6 @@ export function Modal({ title, icon, onClose, children }: Props) {
         </h2>
       </div>
       {children}
-      {/* en dernier dans le DOM pour ne pas voler le focus au premier champ */}
       <button
         type="button"
         aria-label="Fermer"
