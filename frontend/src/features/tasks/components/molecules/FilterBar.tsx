@@ -25,7 +25,11 @@ export function FilterBar({ filters, users, onChange }: Props) {
       <SelectField
         aria-label="Filtrer par statut"
         value={filters.status ?? ""}
-        onChange={(event) => onChange({ status: (event.target.value || null) as TaskStatus | null })}
+        onChange={(event) =>
+          onChange({
+            status: (event.target.value || null) as TaskStatus | null,
+          })
+        }
       >
         <option value="">Tous les statuts</option>
         {TASK_STATUSES.map((status) => (

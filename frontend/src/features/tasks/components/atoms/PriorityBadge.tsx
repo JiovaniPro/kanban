@@ -9,7 +9,9 @@ const COLORS: Record<TaskPriority, string> = {
 
 export function PriorityBadge({ priority }: { priority: TaskPriority }) {
   return (
-    <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${COLORS[priority]}`}>
+    <span
+      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${COLORS[priority]}`}
+    >
       {PRIORITY_LABELS[priority]}
     </span>
   );

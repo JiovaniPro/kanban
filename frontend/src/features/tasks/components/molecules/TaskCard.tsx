@@ -15,9 +15,21 @@ export interface TaskCardActions {
   onDelete: (task: Task) => void;
 }
 
-type Props = TaskCardActions & { task: Task; users: User[]; isPending: boolean };
+type Props = TaskCardActions & {
+  task: Task;
+  users: User[];
+  isPending: boolean;
+};
 
-export function TaskCard({ task, users, isPending, onMove, onAssign, onEdit, onDelete }: Props) {
+export function TaskCard({
+  task,
+  users,
+  isPending,
+  onMove,
+  onAssign,
+  onEdit,
+  onDelete,
+}: Props) {
   const assignee = users.find((user) => user.id === task.assigneeId);
 
   return (
@@ -28,7 +40,9 @@ export function TaskCard({ task, users, isPending, onMove, onAssign, onEdit, onD
       </div>
 
       {task.description && (
-        <p className="line-clamp-3 text-sm wrap-break-word text-zinc-600">{task.description}</p>
+        <p className="line-clamp-3 text-sm wrap-break-word text-zinc-600">
+          {task.description}
+        </p>
       )}
 
       <div className="flex items-center gap-2">

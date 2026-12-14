@@ -1,6 +1,10 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
-export async function apiFetch<T>(path: string, method = "GET", body?: unknown): Promise<T> {
+export async function apiFetch<T>(
+  path: string,
+  method = "GET",
+  body?: unknown,
+): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
@@ -14,8 +18,12 @@ export async function apiFetch<T>(path: string, method = "GET", body?: unknown):
 
   if (!response.ok) {
     // NestJS renvoie `message` en chaîne, ou en tableau pour la validation.
-    const error = (await response.json().catch(() => null)) as { message?: string | string[] } | null;
-    throw new Error([error?.message ?? `Erreur ${response.status}`].flat().join(", "));
+    const error = (await response.json().catch(() => null)) as {
+      message?: string | string[];
+    } | null;
+    throw new Error(
+      [error?.message ?? `Erreur ${response.status}`].flat().join(", "),
+    );
   }
 
   return (response.status === 204 ? undefined : await response.json()) as T;

@@ -24,7 +24,9 @@ interface TasksState {
 export const useTasksStore = create<TasksState>()((set, get) => {
   const patchTask = (id: number, patch: Partial<Task>) =>
     set(({ tasks }) => ({
-      tasks: tasks.map((task) => (task.id === id ? { ...task, ...patch } : task)),
+      tasks: tasks.map((task) =>
+        task.id === id ? { ...task, ...patch } : task,
+      ),
     }));
 
   /** Applique `patch` tout de suite, puis l'annule si la requête échoue. */
@@ -37,7 +39,10 @@ export const useTasksStore = create<TasksState>()((set, get) => {
     // Un seul changement à la fois par tâche : le rollback reste fiable.
     if (!previous || get().pendingIds.includes(id)) return;
 
-    set(({ pendingIds }) => ({ pendingIds: [...pendingIds, id], actionError: null }));
+    set(({ pendingIds }) => ({
+      pendingIds: [...pendingIds, id],
+      actionError: null,
+    }));
     patchTask(id, patch);
     try {
       await request();
@@ -45,11 +50,15 @@ export const useTasksStore = create<TasksState>()((set, get) => {
       // On ne restaure que les champs modifiés.
       patchTask(
         id,
-        Object.fromEntries(Object.keys(patch).map((key) => [key, previous[key as keyof Task]])),
+        Object.fromEntries(
+          Object.keys(patch).map((key) => [key, previous[key as keyof Task]]),
+        ),
       );
       set({ actionError: (error as Error).message });
     } finally {
-      set(({ pendingIds }) => ({ pendingIds: pendingIds.filter((pending) => pending !== id) }));
+      set(({ pendingIds }) => ({
+        pendingIds: pendingIds.filter((pending) => pending !== id),
+      }));
     }
   };
 
@@ -84,11 +93,16 @@ export const useTasksStore = create<TasksState>()((set, get) => {
     },
 
     moveTask: (id, status) =>
-      patchOptimistically(id, { status }, () => api.updateTaskStatus(id, status)),
+      patchOptimistically(id, { status }, () =>
+        api.updateTaskStatus(id, status),
+      ),
     assignTask: (id, assigneeId) =>
-      patchOptimistically(id, { assigneeId }, () => api.updateTask(id, { assigneeId })),
+      patchOptimistically(id, { assigneeId }, () =>
+        api.updateTask(id, { assigneeId }),
+      ),
 
-    setFilters: (filters) => set((state) => ({ filters: { ...state.filters, ...filters } })),
+    setFilters: (filters) =>
+      set((state) => ({ filters: { ...state.filters, ...filters } })),
     dismissError: () => set({ actionError: null }),
   };
 });

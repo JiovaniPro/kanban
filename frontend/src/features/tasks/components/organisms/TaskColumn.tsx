@@ -12,16 +12,27 @@ type Props = TaskCardActions & {
   pendingIds: number[];
 };
 
-export function TaskColumn({ status, tasks, users, pendingIds, ...actions }: Props) {
+export function TaskColumn({
+  status,
+  tasks,
+  users,
+  pendingIds,
+  ...actions
+}: Props) {
   const titleId = useId();
 
   return (
-    <section aria-labelledby={titleId} className="min-w-0 rounded-xl bg-zinc-100 p-3">
+    <section
+      aria-labelledby={titleId}
+      className="min-w-0 rounded-xl bg-zinc-100 p-3"
+    >
       <div className="mb-3 flex items-center justify-between">
         <h2 id={titleId} className="font-semibold">
           {STATUS_LABELS[status]}
         </h2>
-        <span className="rounded-full bg-white px-2 py-0.5 text-sm text-zinc-600">{tasks.length}</span>
+        <span className="rounded-full bg-white px-2 py-0.5 text-sm text-zinc-600">
+          {tasks.length}
+        </span>
       </div>
 
       {tasks.length === 0 ? (
@@ -30,7 +41,12 @@ export function TaskColumn({ status, tasks, users, pendingIds, ...actions }: Pro
         <ul className="space-y-3">
           {tasks.map((task) => (
             <li key={task.id}>
-              <TaskCard task={task} users={users} isPending={pendingIds.includes(task.id)} {...actions} />
+              <TaskCard
+                task={task}
+                users={users}
+                isPending={pendingIds.includes(task.id)}
+                {...actions}
+              />
             </li>
           ))}
         </ul>

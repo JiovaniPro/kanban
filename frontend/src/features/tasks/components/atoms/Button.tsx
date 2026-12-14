@@ -8,7 +8,11 @@ const VARIANTS = {
 
 type Props = ComponentProps<"button"> & { variant?: keyof typeof VARIANTS };
 
-export function Button({ variant = "secondary", className = "", ...props }: Props) {
+export function Button({
+  variant = "secondary",
+  className = "",
+  ...props
+}: Props) {
   return (
     <button
       type="button"

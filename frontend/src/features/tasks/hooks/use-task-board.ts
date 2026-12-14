@@ -12,7 +12,10 @@ export function useTaskBoard() {
     void fetchTasks();
   }, [fetchTasks]);
 
-  const columns = useMemo(() => groupByStatus(filterTasks(tasks, filters)), [tasks, filters]);
+  const columns = useMemo(
+    () => groupByStatus(filterTasks(tasks, filters)),
+    [tasks, filters],
+  );
 
   return { columns, filters, total: tasks.length };
 }

@@ -14,7 +14,13 @@ const task: Task = {
   priority: "MEDIUM",
   assigneeId: null,
 };
-const other: Task = { ...task, id: 2, title: "Démo", status: "DONE", assigneeId: 7 };
+const other: Task = {
+  ...task,
+  id: 2,
+  title: "Démo",
+  status: "DONE",
+  assigneeId: 7,
+};
 
 const store = () => useTasksStore.getState();
 const initialState = useTasksStore.getState();
@@ -28,13 +34,20 @@ describe("fetchTasks", () => {
   it("charge les tâches", async () => {
     vi.mocked(api.fetchTasks).mockResolvedValue([other]);
     await store().fetchTasks();
-    expect(store()).toMatchObject({ tasks: [other], isLoading: false, loadError: null });
+    expect(store()).toMatchObject({
+      tasks: [other],
+      isLoading: false,
+      loadError: null,
+    });
   });
 
   it("expose le message d'erreur", async () => {
     vi.mocked(api.fetchTasks).mockRejectedValue(new Error("API injoignable"));
     await store().fetchTasks();
-    expect(store()).toMatchObject({ isLoading: false, loadError: "API injoignable" });
+    expect(store()).toMatchObject({
+      isLoading: false,
+      loadError: "API injoignable",
+    });
   });
 });
 

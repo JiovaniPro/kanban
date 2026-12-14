@@ -10,7 +10,13 @@ type Props = {
   onClose: () => void;
 };
 
-export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onClose }: Props) {
+export function ConfirmDialog({
+  title,
+  message,
+  confirmLabel,
+  onConfirm,
+  onClose,
+}: Props) {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 

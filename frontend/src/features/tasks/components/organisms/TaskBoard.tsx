@@ -36,25 +36,39 @@ export function TaskBoard() {
   const [toDelete, setToDelete] = useState<Task | null>(null);
 
   const isReady = !isLoading && !loadError;
-  const visibleStatuses = TASK_STATUSES.filter((status) => !filters.status || status === filters.status);
+  const visibleStatuses = TASK_STATUSES.filter(
+    (status) => !filters.status || status === filters.status,
+  );
 
   return (
     <KanbanTemplate
       action={
-        <Button variant="primary" disabled={!isReady} onClick={() => setForm({})}>
+        <Button
+          variant="primary"
+          disabled={!isReady}
+          onClick={() => setForm({})}
+        >
           Nouvelle tâche
         </Button>
       }
-      filters={<FilterBar filters={filters} users={users} onChange={setFilters} />}
+      filters={
+        <FilterBar filters={filters} users={users} onChange={setFilters} />
+      }
       notices={
         <>
           {usersError && (
-            <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-800">
+            <p
+              role="alert"
+              className="rounded-md bg-red-50 p-3 text-sm text-red-800"
+            >
               Utilisateurs indisponibles : {usersError}
             </p>
           )}
           {actionError && (
-            <div role="alert" className="flex items-center justify-between gap-3 rounded-md bg-red-50 p-3 text-sm text-red-800">
+            <div
+              role="alert"
+              className="flex items-center justify-between gap-3 rounded-md bg-red-50 p-3 text-sm text-red-800"
+            >
               <span>Modification annulée : {actionError}</span>
               <Button onClick={dismissError}>Fermer</Button>
             </div>
@@ -83,11 +97,15 @@ export function TaskBoard() {
       )}
 
       {isReady && total === 0 && (
-        <p className="py-12 text-center text-zinc-500">Aucune tâche pour l&apos;instant. Créez la première.</p>
+        <p className="py-12 text-center text-zinc-500">
+          Aucune tâche pour l&apos;instant. Créez la première.
+        </p>
       )}
 
       {isReady && total > 0 && (
-        <div className={`grid items-start gap-4 ${visibleStatuses.length > 1 ? "md:grid-cols-3" : ""}`}>
+        <div
+          className={`grid items-start gap-4 ${visibleStatuses.length > 1 ? "md:grid-cols-3" : ""}`}
+        >
           {visibleStatuses.map((status) => (
             <TaskColumn
               key={status}
@@ -108,7 +126,9 @@ export function TaskBoard() {
         <TaskFormDialog
           task={form.task}
           users={users}
-          onSubmit={(input) => (form.task ? updateTask(form.task.id, input) : addTask(input))}
+          onSubmit={(input) =>
+            form.task ? updateTask(form.task.id, input) : addTask(input)
+          }
           onClose={() => setForm(null)}
         />
       )}

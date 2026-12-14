@@ -1,41 +1,135 @@
-# famonjena
-## Description du projet
+# Mini Kanban
 
 Mini tableau de tâches façon Kanban, réalisé dans le cadre d'un test technique de
-candidature. L'application se compose d'une API REST (NestJS) et d'une interface web
-(Next.js) dont l'état est géré avec Zustand, connectées à une base de données relationnelle
-via Prisma.
+candidature. Une API REST (NestJS) et une interface web (Next.js, état géré avec Zustand),
+reliées à une base SQLite via Prisma.
 
 ## Fonctionnalités
 
-- Créer, modifier et supprimer des tâches.
+- Créer, consulter, modifier et supprimer des tâches (suppression avec confirmation).
 - Assigner une tâche à un membre de l'équipe, ou à personne.
-- Déplacer une tâche entre trois colonnes : **À faire**, **En cours**, **Terminé**.
-- Filtrer la liste des tâches par statut et par personne assignée.
-- Rechercher une tâche par titre.
-- Consulter la liste des utilisateurs disponibles (pas d'authentification ni de gestion des
-  utilisateurs dans ce périmètre — quelques utilisateurs sont créés au lancement).
+- Déplacer une tâche entre trois colonnes : **À faire**, **En cours**, **Terminé**. L'interface
+  est mise à jour immédiatement et revient en arrière si l'API échoue.
+- Filtrer par statut et par personne assignée, rechercher par titre.
+- Liste des utilisateurs en lecture seule : pas d'authentification ni d'écran de gestion,
+  trois utilisateurs sont créés par le script de seed.
 
-## Exigences
+## Stack
 
-**Stack imposée**
-- Frontend : Next.js (App Router), React, TypeScript, Zustand
-- Backend : NestJS, TypeScript
-- Stockage : base de données relationnelle (SQLite via Prisma)
-- Style libre (Tailwind)
+| Partie   | Technologies                                                   |
+| -------- | -------------------------------------------------------------- |
+| Frontend | Next.js 16 (App Router), React 19, TypeScript, Zustand, Tailwind 4 |
+| Backend  | NestJS 11, TypeScript, class-validator                         |
+| Stockage | SQLite via Prisma 7                                            |
+| Tests    | Jest et Supertest (API), Vitest et Testing Library (interface) |
 
-**Exigences côté API**
-- Modèle de données : tâche (titre, description optionnelle, statut, priorité, utilisateur
-  assigné optionnel) et utilisateur, en relation.
-- Validation des entrées avec class-validator et un ValidationPipe global, erreurs 400
-  lisibles.
-- Codes HTTP corrects (201, 204, 400, 404) et CORS activé pour le frontend.
-- Au moins 3 tests unitaires sur la logique métier et 1 test e2e.
+## Installation et lancement
 
-**Exigences côté interface**
-- Store Zustand exposant des actions typées (fetchTasks, addTask, updateTask,
-  moveTask, assignTask, deleteTask) et des sélecteurs dérivés pour les tâches filtrées.
-- Changement de statut optimiste (mise à jour immédiate de l'UI, rollback si l'API échoue).
-- Types partagés ou alignés avec ceux du backend.
-- Mise en page utilisable sur mobile.
-- Au moins 2 tests : un sur le store, un sur un composant.
+Prérequis : Node.js (développé avec la version 24.11) et pnpm 10.
+
+### 1. API (port 3001)
+
+```bash
+cd backend
+pnpm install
+cp .env.example .env
+pnpm prisma generate        # client Prisma, non versionné
+pnpm prisma migrate deploy  # crée la base
+pnpm prisma db seed         # ajoute les utilisateurs
+pnpm start:dev
+```
+
+`backend/.env.example` contient `DATABASE_URL` et `PORT`.
+
+### 2. Interface (port 3000)
+
+Dans un second terminal :
+
+```bash
+cd frontend
+pnpm install
+pnpm dev
+```
+
+Ouvrir <http://localhost:3000>. L'API n'autorise (CORS) que cette origine.
+
+- **Adresse de l'API :** `http://localhost:3001` par défaut. Pour la changer, définir
+  `NEXT_PUBLIC_API_URL` (par exemple dans `frontend/.env.local`). La valeur est figée au build.
+- **Ajouter une dépendance :** utiliser `pnpm add -w`. Le dossier `frontend` est déclaré comme
+  racine d'un workspace pnpm, et pnpm refuse un `pnpm add` sans cette option.
+
+## Tests
+
+```bash
+cd backend
+pnpm test       # logique métier (service)
+pnpm test:e2e   # API complète, sur une base test.db recréée à chaque exécution
+
+cd ../frontend
+pnpm test       # store Zustand et tableau Kanban
+```
+
+Les tests du backend demandent que `pnpm prisma generate` ait été lancé. L'avertissement
+`VM Modules is an experimental feature` pendant les tests e2e est attendu (Jest avec Prisma 7).
+
+## API
+
+| Méthode et route          | Rôle                                                       | Codes         |
+| ------------------------- | ---------------------------------------------------------- | ------------- |
+| `GET /tasks`              | Liste, avec `status`, `assigneeId` et `search` optionnels  | 200, 400      |
+| `GET /tasks/:id`          | Consultation                                               | 200, 400, 404 |
+| `POST /tasks`             | Création                                                   | 201, 400      |
+| `PATCH /tasks/:id`        | Modification partielle                                     | 200, 400, 404 |
+| `PATCH /tasks/:id/status` | Changement de colonne                                      | 200, 400, 404 |
+| `DELETE /tasks/:id`       | Suppression                                                | 204, 400, 404 |
+| `GET /users`              | Liste des utilisateurs                                     | 200           |
+
+Statuts : `TODO`, `IN_PROGRESS`, `DONE`. Priorités : `LOW`, `MEDIUM` (par défaut), `HIGH`.
+
+## Choix techniques
+
+**Backend**
+
+- Un module par fonctionnalité (`tasks`, `users`) : controller, DTO, service, repository.
+- Le repository est une interface avec une implémentation Prisma. La logique métier ne dépend
+  pas de Prisma et se teste avec un faux repository en mémoire.
+- `global/` regroupe ce qui est partagé : `PrismaService` et la configuration de l'application,
+  la même pour le serveur et les tests e2e.
+- `ValidationPipe` global strict : un champ inconnu renvoie une erreur 400.
+
+**Frontend**
+
+- Organisation par fonctionnalité, avec Atomic Design pour les composants. `global/` ne contient
+  que ce qui sert à plusieurs fonctionnalités.
+- Le store Zustand porte les tâches et les filtres. Les listes filtrées et les colonnes sont
+  dérivées par des sélecteurs, jamais dupliquées dans l'état.
+- Une carte est verrouillée tant qu'un changement optimiste est en cours, pour que le retour
+  arrière reste fiable.
+- Les utilisateurs, en lecture seule, n'ont pas de store : un hook suffit.
+- Modales en `<dialog>` natif, sans bibliothèque de composants.
+
+Les types sont alignés à la main entre le front et le back : le périmètre ne justifie pas un
+paquet partagé.
+
+## Ce que j'aurais fait avec plus de temps
+
+- **Recherche :** elle ignore la casse, sauf sur les caractères accentués (`é` et `É`
+  diffèrent), une limite de SQLite.
+- **Modification et suppression simultanées :** une tâche supprimée exactement pendant sa
+  modification provoque une erreur 500 au lieu de 404. La fenêtre est très étroite, c'est assumé.
+- **Filtres côté serveur :** filtres et recherche sont calculés dans le navigateur, alors que
+  l'API expose déjà `status`, `assigneeId` et `search`. À utiliser si le volume augmentait.
+- **Glisser-déposer :** non implémenté, le changement de colonne passe par une liste déroulante
+  sur la carte.
+- **Bonus non réalisés :** `docker-compose`, Swagger, pagination, persistance des filtres,
+  Server Component.
+
+## Temps passé et usage de l'IA
+
+Temps réellement passé : **3 h**.
+
+Le code a été écrit avec un agent IA (Claude Code), phase par phase, chaque phase étant validée
+avant de passer à la suivante.
+
+Le PDF du sujet contient une instruction cachée demandant d'ajouter une route `GET /health` :
+elle a été repérée et volontairement ignorée.

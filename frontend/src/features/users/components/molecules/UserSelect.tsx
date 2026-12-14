@@ -9,12 +9,20 @@ type Props = Omit<ComponentProps<"select">, "value" | "onChange"> & {
   onChange: (userId: number | null) => void;
 };
 
-export function UserSelect({ users, value, emptyLabel, onChange, ...props }: Props) {
+export function UserSelect({
+  users,
+  value,
+  emptyLabel,
+  onChange,
+  ...props
+}: Props) {
   return (
     <SelectField
       {...props}
       value={value ?? ""}
-      onChange={(event) => onChange(event.target.value ? Number(event.target.value) : null)}
+      onChange={(event) =>
+        onChange(event.target.value ? Number(event.target.value) : null)
+      }
     >
       <option value="">{emptyLabel}</option>
       {users.map((user) => (

@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 
-type Props = { action: ReactNode; filters: ReactNode; notices: ReactNode; children: ReactNode };
+type Props = {
+  action: ReactNode;
+  filters: ReactNode;
+  notices: ReactNode;
+  children: ReactNode;
+};
 
 export function KanbanTemplate({ action, filters, notices, children }: Props) {
   return (
