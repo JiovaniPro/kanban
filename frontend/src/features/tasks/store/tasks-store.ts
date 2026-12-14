@@ -7,9 +7,9 @@ interface TasksState {
   filters: TaskFilters;
   isLoading: boolean;
   loadError: string | null;
-  /** Échec d'un changement optimiste, déjà annulé. */
+  // erreur d'une modif optimiste (déjà annulée)
   actionError: string | null;
-  /** Tâches dont un changement optimiste attend la réponse de l'API. */
+  // tâches qui attendent encore la réponse de l'API
   pendingIds: number[];
   fetchTasks: () => Promise<void>;
   addTask: (input: TaskInput) => Promise<void>;
@@ -21,6 +21,12 @@ interface TasksState {
   dismissError: () => void;
 }
 
+export const EMPTY_FILTERS: TaskFilters = {
+  status: null,
+  assigneeId: null,
+  search: "",
+};
+
 export const useTasksStore = create<TasksState>()((set, get) => {
   const patchTask = (id: number, patch: Partial<Task>) =>
     set(({ tasks }) => ({
@@ -29,14 +35,14 @@ export const useTasksStore = create<TasksState>()((set, get) => {
       ),
     }));
 
-  /** Applique `patch` tout de suite, puis l'annule si la requête échoue. */
+  // on applique tout de suite, et on revient en arrière si l'API refuse
   const patchOptimistically = async (
     id: number,
     patch: Partial<Task>,
     request: () => Promise<unknown>,
   ) => {
     const previous = get().tasks.find((task) => task.id === id);
-    // Un seul changement à la fois par tâche : le rollback reste fiable.
+    // une seule modif à la fois par tâche, sinon le rollback devient faux
     if (!previous || get().pendingIds.includes(id)) return;
 
     set(({ pendingIds }) => ({
@@ -47,7 +53,7 @@ export const useTasksStore = create<TasksState>()((set, get) => {
     try {
       await request();
     } catch (error) {
-      // On ne restaure que les champs modifiés.
+      // on ne remet que les champs touchés
       patchTask(
         id,
         Object.fromEntries(
@@ -64,7 +70,7 @@ export const useTasksStore = create<TasksState>()((set, get) => {
 
   return {
     tasks: [],
-    filters: { status: null, assigneeId: null, search: "" },
+    filters: EMPTY_FILTERS,
     isLoading: true,
     loadError: null,
     actionError: null,
@@ -79,7 +85,7 @@ export const useTasksStore = create<TasksState>()((set, get) => {
       }
     },
 
-    // Les erreurs de ces trois actions remontent à la fenêtre qui les a lancées.
+    // ici les erreurs remontent à la modale qui a lancé l'action
     addTask: async (input) => {
       const created = await api.createTask(input);
       set(({ tasks }) => ({ tasks: [...tasks, created] }));

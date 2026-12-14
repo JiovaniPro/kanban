@@ -1,4 +1,4 @@
-// Faux positif connu sur les mocks Jest passés à expect().
+// faux positif de cette règle sur les mocks jest
 /* eslint-disable @typescript-eslint/unbound-method */
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { UsersService } from '../../users/services/users.service';

@@ -1,4 +1,4 @@
-// Alignés à la main avec les enums de prisma/schema.prisma et avec le frontend.
+// à garder synchro avec schema.prisma et avec le front
 export const TASK_STATUSES = ['TODO', 'IN_PROGRESS', 'DONE'] as const;
 export const TASK_PRIORITIES = ['LOW', 'MEDIUM', 'HIGH'] as const;
 

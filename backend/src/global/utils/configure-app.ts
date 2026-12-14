@@ -1,6 +1,7 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { setupSwagger } from './setup-swagger';
 
-// Partagé entre main.ts et les tests e2e : ils exercent la même configuration.
+// les tests e2e l'utilisent aussi, comme ça ils testent la vraie config
 export function configureApp(app: INestApplication) {
   app.useGlobalPipes(
     new ValidationPipe({
@@ -10,4 +11,5 @@ export function configureApp(app: INestApplication) {
     }),
   );
   app.enableCors({ origin: 'http://localhost:3000' });
+  setupSwagger(app);
 }

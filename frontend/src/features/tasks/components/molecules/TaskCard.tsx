@@ -1,12 +1,16 @@
-import { SelectField } from "@/global/components/atoms/SelectField";
-import { Avatar } from "@/features/users/components/atoms/Avatar";
+import { useId, useState } from "react";
 import { UserSelect } from "@/features/users/components/molecules/UserSelect";
 import type { User } from "@/features/users/types/user";
+import { SelectField } from "@/global/components/atoms/SelectField";
 import { TASK_STATUSES } from "../../types/task";
 import type { Task, TaskStatus } from "../../types/task";
+import { TASK_DRAG_TYPE } from "../../utils/drag";
 import { STATUS_LABELS } from "../../utils/labels";
+import { withViewTransition } from "../../utils/view-transition";
 import { Button } from "../atoms/Button";
+import { PencilIcon, TrashIcon } from "../atoms/icons";
 import { PriorityBadge } from "../atoms/PriorityBadge";
+import { StatusIcon } from "../atoms/StatusIcon";
 
 export interface TaskCardActions {
   onMove: (id: number, status: TaskStatus) => void;
@@ -30,49 +34,96 @@ export function TaskCard({
   onEdit,
   onDelete,
 }: Props) {
-  const assignee = users.find((user) => user.id === task.assigneeId);
+  const titleId = useId();
+  const [isDragging, setIsDragging] = useState(false);
 
   return (
-    <article className="space-y-3 rounded-lg border border-zinc-200 bg-white p-3 shadow-sm">
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="min-w-0 font-medium wrap-break-word">{task.title}</h3>
+    // le drag & drop double la liste « Statut », qui reste le seul moyen au clavier
+    <article
+      aria-labelledby={titleId}
+      aria-busy={isPending}
+      draggable={!isPending}
+      style={{ viewTransitionName: `task-${task.id}` }}
+      onDragStart={(event) => {
+        event.dataTransfer.setData(TASK_DRAG_TYPE, String(task.id));
+        event.dataTransfer.effectAllowed = "move";
+        setIsDragging(true);
+      }}
+      onDragEnd={() => setIsDragging(false)}
+      className={`group rounded-xl border border-line bg-canvas p-3 shadow-card transition-[border-color,box-shadow,opacity] duration-200 ease-snap hover:border-line-strong hover:shadow-lift ${
+        isPending
+          ? "cursor-wait opacity-70"
+          : "cursor-grab active:cursor-grabbing"
+      } ${isDragging ? "opacity-40" : ""}`}
+    >
+      <div className="flex items-start gap-3">
+        <h3
+          id={titleId}
+          className="min-w-0 flex-1 text-sm leading-5 font-medium text-pretty wrap-break-word"
+        >
+          {task.title}
+        </h3>
         <PriorityBadge priority={task.priority} />
       </div>
 
       {task.description && (
-        <p className="line-clamp-3 text-sm wrap-break-word text-zinc-600">
+        <p className="mt-1 line-clamp-2 text-[13px] leading-[1.45] wrap-break-word text-muted">
           {task.description}
         </p>
       )}
 
-      <div className="flex items-center gap-2">
-        <Avatar name={assignee?.name} />
-        <UserSelect
-          aria-label={`Assigné de « ${task.title} »`}
-          users={users}
-          value={task.assigneeId}
-          emptyLabel="Non assignée"
-          disabled={isPending}
-          onChange={(assigneeId) => onAssign(task.id, assigneeId)}
-        />
-      </div>
+      <div className="mt-3 flex items-end gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+          <SelectField
+            id={`statut-${task.id}`}
+            aria-label={`Statut de « ${task.title} »`}
+            leading={<StatusIcon status={task.status} />}
+            value={task.status}
+            disabled={isPending}
+            onChange={(event) => {
+              const status = event.target.value as TaskStatus;
+              withViewTransition(() => onMove(task.id, status));
+            }}
+          >
+            {TASK_STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {STATUS_LABELS[status]}
+              </option>
+            ))}
+          </SelectField>
 
-      <SelectField
-        aria-label={`Statut de « ${task.title} »`}
-        value={task.status}
-        disabled={isPending}
-        onChange={(event) => onMove(task.id, event.target.value as TaskStatus)}
-      >
-        {TASK_STATUSES.map((status) => (
-          <option key={status} value={status}>
-            {STATUS_LABELS[status]}
-          </option>
-        ))}
-      </SelectField>
+          <UserSelect
+            aria-label={`Assigné de « ${task.title} »`}
+            users={users}
+            value={task.assigneeId}
+            emptyLabel="Non assignée"
+            disabled={isPending}
+            onChange={(assigneeId) => onAssign(task.id, assigneeId)}
+          />
+        </div>
 
-      <div className="flex justify-end gap-2">
-        <Button onClick={() => onEdit(task)}>Modifier</Button>
-        <Button onClick={() => onDelete(task)}>Supprimer</Button>
+        <div className="reveal flex shrink-0">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Modifier"
+            aria-describedby={titleId}
+            title="Modifier"
+            onClick={() => onEdit(task)}
+          >
+            <PencilIcon />
+          </Button>
+          <Button
+            variant="ghost-danger"
+            size="icon"
+            aria-label="Supprimer"
+            aria-describedby={titleId}
+            title="Supprimer"
+            onClick={() => onDelete(task)}
+          >
+            <TrashIcon />
+          </Button>
+        </div>
       </div>
     </article>
   );

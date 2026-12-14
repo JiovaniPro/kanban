@@ -11,12 +11,19 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import {
+  ApiBadRequestResponse,
+  ApiNotFoundResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { CreateTaskDto } from '../dto/create-task.dto';
 import { FindTasksQueryDto } from '../dto/find-tasks-query.dto';
 import { UpdateTaskStatusDto } from '../dto/update-task-status.dto';
 import { UpdateTaskDto } from '../dto/update-task.dto';
 import { TasksService } from '../services/tasks.service';
 
+@ApiTags('Tâches')
+@ApiBadRequestResponse({ description: 'Entrée invalide' })
 @Controller('tasks')
 export class TasksController {
   constructor(private readonly tasks: TasksService) {}
@@ -27,6 +34,7 @@ export class TasksController {
   }
 
   @Get(':id')
+  @ApiNotFoundResponse({ description: 'Tâche introuvable' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.tasks.findOne(id);
   }
@@ -37,11 +45,13 @@ export class TasksController {
   }
 
   @Patch(':id')
+  @ApiNotFoundResponse({ description: 'Tâche introuvable' })
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateTaskDto) {
     return this.tasks.update(id, dto);
   }
 
   @Patch(':id/status')
+  @ApiNotFoundResponse({ description: 'Tâche introuvable' })
   updateStatus(
     @Param('id', ParseIntPipe) id: number,
     @Body() { status }: UpdateTaskStatusDto,
@@ -50,6 +60,7 @@ export class TasksController {
   }
 
   @Delete(':id')
+  @ApiNotFoundResponse({ description: 'Tâche introuvable' })
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.tasks.remove(id);

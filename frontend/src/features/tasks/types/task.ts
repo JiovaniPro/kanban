@@ -1,4 +1,4 @@
-// Alignés à la main avec backend/src/features/tasks/types/task.ts.
+// à garder synchro avec le back (backend/src/features/tasks/types/task.ts)
 export const TASK_STATUSES = ["TODO", "IN_PROGRESS", "DONE"] as const;
 export const TASK_PRIORITIES = ["LOW", "MEDIUM", "HIGH"] as const;
 

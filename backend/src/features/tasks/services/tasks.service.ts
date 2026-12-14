@@ -26,7 +26,7 @@ export class TasksService {
 
   async findOne(id: number) {
     const task = await this.repository.findById(id);
-    if (!task) throw new NotFoundException(`Tâche ${id} introuvable`);
+    if (!task) throw this.notFound(id);
     return task;
   }
 
@@ -38,12 +38,18 @@ export class TasksService {
   async update(id: number, data: UpdateTaskData) {
     await this.findOne(id);
     await this.assertAssigneeExists(data.assigneeId);
-    return this.repository.update(id, data);
+    // elle a pu être supprimée entre la lecture et l'écriture
+    const task = await this.repository.update(id, data);
+    if (!task) throw this.notFound(id);
+    return task;
   }
 
   async remove(id: number) {
-    await this.findOne(id);
-    await this.repository.delete(id);
+    if (!(await this.repository.delete(id))) throw this.notFound(id);
+  }
+
+  private notFound(id: number) {
+    return new NotFoundException(`Tâche ${id} introuvable`);
   }
 
   private async assertAssigneeExists(assigneeId?: number | null) {

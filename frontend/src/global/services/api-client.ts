@@ -17,7 +17,7 @@ export async function apiFetch<T>(
   }
 
   if (!response.ok) {
-    // NestJS renvoie `message` en chaîne, ou en tableau pour la validation.
+    // Nest renvoie message en texte, ou en tableau pour les erreurs de validation
     const error = (await response.json().catch(() => null)) as {
       message?: string | string[];
     } | null;

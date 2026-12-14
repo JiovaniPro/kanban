@@ -3,6 +3,8 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from '../src/app.module';
+import { TASKS_REPOSITORY } from '../src/features/tasks/repositories/tasks.repository';
+import type { TasksRepository } from '../src/features/tasks/repositories/tasks.repository';
 import type { Task } from '../src/features/tasks/types/task';
 import { PrismaService } from '../src/global/prisma/prisma.service';
 import { configureApp } from '../src/global/utils/configure-app';
@@ -80,6 +82,38 @@ describe('Tâches (e2e)', () => {
     await http().delete('/tasks/999').expect(404);
     await http().get('/tasks/abc').expect(400);
     await http().get('/tasks?assigneeId=abc').expect(400);
+  });
+
+  it('répond 404 si la tâche disparaît pendant sa modification', async () => {
+    // on simule une suppression pile entre la lecture et l'écriture
+    const repository = app.get<TasksRepository>(TASKS_REPOSITORY);
+    const ghost: Task = {
+      id: 999,
+      title: 'fantôme',
+      description: null,
+      status: 'TODO',
+      priority: 'LOW',
+      assigneeId: null,
+    };
+    const spy = jest.spyOn(repository, 'findById').mockResolvedValue(ghost);
+    await http().patch('/tasks/999').send({ title: 'a' }).expect(404);
+    await http()
+      .patch('/tasks/999/status')
+      .send({ status: 'DONE' })
+      .expect(404);
+    await http().delete('/tasks/999').expect(404);
+    spy.mockRestore();
+  });
+
+  it('documente les routes existantes, et elles seules', async () => {
+    const response = await http().get('/docs-json').expect(200);
+    const { paths } = response.body as { paths: Record<string, object> };
+    expect(Object.keys(paths).sort()).toEqual([
+      '/tasks',
+      '/tasks/{id}',
+      '/tasks/{id}/status',
+      '/users',
+    ]);
   });
 
   it('liste les utilisateurs', async () => {

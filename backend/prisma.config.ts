@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { defineConfig, env } from 'prisma/config';
 
-// Prisma 7 ne lit plus .env tout seul.
+// Prisma 7 ne charge plus le .env, on s'en occupe
 if (existsSync('.env')) process.loadEnvFile();
 
 export default defineConfig({

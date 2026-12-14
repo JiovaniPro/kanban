@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchUsers } from "../services/users-api";
 import type { User } from "../types/user";
 
-// Liste en lecture seule : un état local suffit, pas de store.
+// lecture seule, un simple état local suffit (pas besoin de store)
 export function useUsers() {
   const [users, setUsers] = useState<User[]>([]);
   const [error, setError] = useState<string | null>(null);

@@ -6,7 +6,7 @@ const prisma = new PrismaClient({
 });
 
 async function main() {
-  // upsert : relancer le seed ne crée pas de doublons.
+  // upsert pour pouvoir relancer le seed sans créer de doublons
   for (const name of ['Alice Martin', 'Karim Benali', 'Sofia Rossi']) {
     await prisma.user.upsert({ where: { name }, update: {}, create: { name } });
   }

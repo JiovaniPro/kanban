@@ -19,12 +19,12 @@ export class CreateTaskDto {
   @IsNotEmpty()
   title: string;
 
-  // null autorisé : efface la description.
+  // null = on efface la description
   @IsOptional()
   @IsString()
   description?: string | null;
 
-  // ValidateIf et non IsOptional : null doit être refusé (colonne obligatoire).
+  // pas de IsOptional ici, sinon null passerait (la colonne est obligatoire)
   @ValidateIf((_, value) => value !== undefined)
   @IsIn(TASK_STATUSES)
   status?: TaskStatus;
@@ -33,7 +33,7 @@ export class CreateTaskDto {
   @IsIn(TASK_PRIORITIES)
   priority?: TaskPriority;
 
-  // null autorisé : désassigne la tâche.
+  // null = plus personne sur la tâche
   @IsOptional()
   @IsInt()
   @Min(1)

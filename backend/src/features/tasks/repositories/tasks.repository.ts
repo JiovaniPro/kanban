@@ -11,6 +11,8 @@ export interface TasksRepository {
   findAll(filters: TaskFilters): Promise<Task[]>;
   findById(id: number): Promise<Task | null>;
   create(data: CreateTaskData): Promise<Task>;
-  update(id: number, data: UpdateTaskData): Promise<Task>;
-  delete(id: number): Promise<void>;
+  // null si la tâche a disparu entre-temps
+  update(id: number, data: UpdateTaskData): Promise<Task | null>;
+  // false si elle était déjà supprimée
+  delete(id: number): Promise<boolean>;
 }

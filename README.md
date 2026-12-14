@@ -9,8 +9,12 @@ reliées à une base SQLite via Prisma.
 - Créer, consulter, modifier et supprimer des tâches (suppression avec confirmation).
 - Assigner une tâche à un membre de l'équipe, ou à personne.
 - Déplacer une tâche entre trois colonnes : **À faire**, **En cours**, **Terminé**. L'interface
-  est mise à jour immédiatement et revient en arrière si l'API échoue.
-- Filtrer par statut et par personne assignée, rechercher par titre.
+  est mise à jour immédiatement et revient en arrière si l'API échoue. Le déplacement se fait par
+  glisser-déposer, ou par la liste « Statut » de la carte (clavier et lecteurs d'écran).
+- Filtrer par statut (onglets) et par personne (clic sur son avatar), rechercher par titre.
+- Créer une tâche directement dans une colonne, avec le statut déjà choisi.
+- Raccourcis clavier : `/` pour chercher, `N` pour une nouvelle tâche, `Ctrl` + `Entrée` pour
+  valider le formulaire.
 - Liste des utilisateurs en lecture seule : pas d'authentification ni d'écran de gestion,
   trois utilisateurs sont créés par le script de seed.
 
@@ -19,7 +23,7 @@ reliées à une base SQLite via Prisma.
 | Partie   | Technologies                                                   |
 | -------- | -------------------------------------------------------------- |
 | Frontend | Next.js 16 (App Router), React 19, TypeScript, Zustand, Tailwind 4 |
-| Backend  | NestJS 11, TypeScript, class-validator                         |
+| Backend  | NestJS 11, TypeScript, class-validator, Swagger                |
 | Stockage | SQLite via Prisma 7                                            |
 | Tests    | Jest et Supertest (API), Vitest et Testing Library (interface) |
 
@@ -40,6 +44,8 @@ pnpm start:dev
 ```
 
 `backend/.env.example` contient `DATABASE_URL` et `PORT`.
+
+Une fois l'API lancée, sa documentation Swagger est sur <http://localhost:3001/docs>.
 
 ### 2. Interface (port 3000)
 
@@ -96,6 +102,9 @@ Statuts : `TODO`, `IN_PROGRESS`, `DONE`. Priorités : `LOW`, `MEDIUM` (par défa
 - `global/` regroupe ce qui est partagé : `PrismaService` et la configuration de l'application,
   la même pour le serveur et les tests e2e.
 - `ValidationPipe` global strict : un champ inconnu renvoie une erreur 400.
+- Une tâche supprimée pendant sa modification renvoie 404 : le repository traduit l'erreur
+  Prisma, le service décide du code HTTP.
+- La documentation Swagger est générée à partir des DTO et des controllers.
 
 **Frontend**
 
@@ -106,7 +115,11 @@ Statuts : `TODO`, `IN_PROGRESS`, `DONE`. Priorités : `LOW`, `MEDIUM` (par défa
 - Une carte est verrouillée tant qu'un changement optimiste est en cours, pour que le retour
   arrière reste fiable.
 - Les utilisateurs, en lecture seule, n'ont pas de store : un hook suffit.
-- Modales en `<dialog>` natif, sans bibliothèque de composants.
+- Modales en `<dialog>` natif et glisser-déposer avec l'API du navigateur, sans bibliothèque.
+- Identité visuelle tirée du logo (noir et vert fluo), en mode clair : couleurs définies par des
+  jetons CSS (OKLCH), avec des contrastes conformes à WCAG AA.
+- Le déplacement d'une carte est animé avec l'API View Transitions quand le navigateur la
+  propose, sauf si le système demande moins d'animations. Le focus clavier suit la carte.
 
 Les types sont alignés à la main entre le front et le back : le périmètre ne justifie pas un
 paquet partagé.
@@ -115,14 +128,12 @@ paquet partagé.
 
 - **Recherche :** elle ignore la casse, sauf sur les caractères accentués (`é` et `É`
   diffèrent), une limite de SQLite.
-- **Modification et suppression simultanées :** une tâche supprimée exactement pendant sa
-  modification provoque une erreur 500 au lieu de 404. La fenêtre est très étroite, c'est assumé.
 - **Filtres côté serveur :** filtres et recherche sont calculés dans le navigateur, alors que
   l'API expose déjà `status`, `assigneeId` et `search`. À utiliser si le volume augmentait.
-- **Glisser-déposer :** non implémenté, le changement de colonne passe par une liste déroulante
-  sur la carte.
-- **Bonus non réalisés :** `docker-compose`, Swagger, pagination, persistance des filtres,
-  Server Component.
+- **Glisser-déposer au tactile :** il repose sur l'API native du navigateur, dont la prise en
+  charge tactile est inégale et n'a pas été testée ici. La liste « Statut » reste disponible.
+- **Bonus non réalisés :** `docker-compose`, pagination, persistance des filtres, Server
+  Component.
 
 ## Temps passé et usage de l'IA
 

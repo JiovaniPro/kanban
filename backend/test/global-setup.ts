@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
 
-// Base jetable, recréée à chaque exécution : dev.db n'est jamais touchée.
+// base jetable recréée à chaque lancement, on ne touche pas à dev.db
 export default function globalSetup() {
   process.env.DATABASE_URL = 'file:./test.db';
   rmSync('test.db', { force: true });
