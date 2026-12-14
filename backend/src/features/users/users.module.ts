@@ -1,0 +1,15 @@
+import { Module } from '@nestjs/common';
+import { UsersController } from './controllers/users.controller';
+import { PrismaUsersRepository } from './repositories/prisma-users.repository';
+import { USERS_REPOSITORY } from './repositories/users.repository';
+import { UsersService } from './services/users.service';
+
+@Module({
+  controllers: [UsersController],
+  providers: [
+    UsersService,
+    { provide: USERS_REPOSITORY, useClass: PrismaUsersRepository },
+  ],
+  exports: [UsersService],
+})
+export class UsersModule {}
